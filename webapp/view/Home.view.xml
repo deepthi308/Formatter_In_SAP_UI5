@@ -1,0 +1,54 @@
+<mvc:View
+    controllerName="com.mandeep.zformatter.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <Table class="sapUiSmallMargin" width="95%" items="{oJSONModel>/}">
+                <columns>
+                    <Column>
+                        <header>
+                        <Text text="User ID"></Text>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                        <Text text="Name"></Text>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                        <Text text="Department"></Text>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                        <Text text="Location"></Text>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                        <Text text="Status"></Text>
+                        </header>
+                    </Column>
+                </columns>
+                <items>
+                <ColumnListItem>
+                <cells>
+                <Text text="{oJSONModel>userId}"></Text>
+                <Text text="{oJSONModel>userName}"></Text>
+                <Text text="{oJSONModel>department}"></Text>
+                <Text text="{oJSONModel>location}"></Text>
+                <!-- <Text text="{path: 'oJSONModel>status' , formatter: '.formatter.formatStatus'}"></Text> -->
+                <ObjectStatus text="{path: 'oJSONModel>status' , formatter: '.formatter.formatStatus'}" state="{path: 'oJSONModel>status', formatter: '.formatter.formatStatusState'}"></ObjectStatus>
+                </cells>
+                </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
