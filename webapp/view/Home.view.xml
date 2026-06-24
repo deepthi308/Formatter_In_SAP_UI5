@@ -8,45 +8,51 @@
         title="{i18n>title}"
     >
         <content>
-            <Table class="sapUiSmallMargin" width="95%" items="{oJSONModel>/}">
+            <Table
+                class="sapUiSmallMargin"
+                width="95%"
+                items="{oJSONModel>/}"
+            >
                 <columns>
                     <Column>
                         <header>
-                        <Text text="User ID"></Text>
+                            <Text text="User ID" />
                         </header>
                     </Column>
                     <Column>
                         <header>
-                        <Text text="Name"></Text>
+                            <Text text="Name" />
                         </header>
                     </Column>
                     <Column>
                         <header>
-                        <Text text="Department"></Text>
+                            <Text text="Department" />
                         </header>
                     </Column>
                     <Column>
                         <header>
-                        <Text text="Location"></Text>
+                            <Text text="Location" />
                         </header>
                     </Column>
                     <Column>
                         <header>
-                        <Text text="Status"></Text>
+                            <Text text="Status" />
                         </header>
                     </Column>
                 </columns>
                 <items>
-                <ColumnListItem>
-                <cells>
-                <Text text="{oJSONModel>userId}"></Text>
-                <Text text="{oJSONModel>userName}"></Text>
-                <Text text="{oJSONModel>department}"></Text>
-                <Text text="{oJSONModel>location}"></Text>
-                <!-- <Text text="{path: 'oJSONModel>status' , formatter: '.formatter.formatStatus'}"></Text> -->
-                <ObjectStatus text="{path: 'oJSONModel>status' , formatter: '.formatter.formatStatus'}" state="{path: 'oJSONModel>status', formatter: '.formatter.formatStatusState'}"></ObjectStatus>
-                </cells>
-                </ColumnListItem>
+                    <ColumnListItem type="Active" press="onUserPress">
+                        <cells>
+                            <Text text="{oJSONModel>userId}" />
+                            <Text text="{oJSONModel>userName}" />
+                            <Text text="{oJSONModel>department}" />
+                            <Text text="{oJSONModel>location}" />
+                            <ObjectStatus
+                                text="{path: 'oJSONModel>status', formatter: '.formatter.formatStatus'}"
+                                state="{path: 'oJSONModel>status', formatter: '.formatter.formatStatusState'}"
+                            />
+                        </cells>
+                    </ColumnListItem>
                 </items>
             </Table>
         </content>

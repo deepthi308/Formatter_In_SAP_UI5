@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Dialog title="User Details">
+        <content>
+            <VBox class="sapUiMediumMargin" gap="11px">
+                <Text text="User ID: {oUserModel>/userId}" />
+                <Text text="User Name: {oUserModel>/userName}" />
+                <Text text="Email: {oUserModel>/email}" />
+                <Text text="Department: {oUserModel>/department}" />
+                <Text text="Role: {oUserModel>/role}" />
+                <Text text="Location: {oUserModel>/location}" />
+                <Text text="Joining Date: {oUserModel>/joiningDate}" />
+                <Text text="Phone Number: {oUserModel>/phone}" />
+                <Text text="Last Login: {oUserModel>/lastLogin}" />
+                <Text text="Status: {path: 'oUserModel>/status', formatter: '.formatter.formatStatus'}" />
+            </VBox>
+        </content>
+        <endButton>
+            <Button
+                text="Close"
+                press="onCloseDialogBox"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
